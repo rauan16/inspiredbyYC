@@ -1,101 +1,61 @@
 # ULYS
 
-ULYS is a personalized university admission navigator that helps students understand where they can apply and what they need to do next.
+**Where can I apply, and what should I do next?**
 
-## What ULYS Does
+ULYS is a university admissions navigator for school students. It turns grades, test scores, interests and budget into university matches and a step-by-step roadmap.
 
-- Builds a student profile from grades, IELTS/SAT, interests, budget and country preferences
-- Recommends universities using ULYS Match
-- Explains profile strengths and gaps
-- Compares university options
-- Creates a personalized admission Roadmap
-- Shows the Next Best Action
-- Supports What-If scenarios for IELTS, SAT, budget, country and major
-- Provides contextual guidance through ULIE
+[Live site](https://ulys-gamma.vercel.app) (in Russian)
 
-ULYS Match represents profile-university compatibility. It is not an admission probability.
+![ULYS landing page](docs/landing.jpg)
 
-## How It Works
+## What it does
 
-Profile
-→ Diagnosis
-→ ULYS Match
-→ Compare
-→ Roadmap
-→ Next Best Action
-→ What-If
-→ ULIE
+1. **Profile:** collects grades, IELTS or SAT scores, interests, budget and preferred countries.
+2. **Match:** compares the profile with each university and explains strengths and gaps.
+3. **Roadmap:** turns the gaps into tasks and picks the next best action.
+4. **What-if:** shows how one change, such as IELTS 6.5 to 8.0, affects matches and tasks.
+5. **ULIE:** an AI mentor that explains the results.
 
-## What-If
+Matching, roadmap and what-if results come from fixed rules, so the same profile always gives the same answer. AI is used for explanation and guidance. A match score shows compatibility, and admission ranges are rough rule-based estimates. Neither is a prediction.
 
-Students can change one assumption without changing their real profile.
+## How it is built
 
-For example:
+| Part | Technology |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Backend | Python, FastAPI, SQLite, JWT sign-in |
+| AI | OpenRouter |
+| Tests | Vitest |
 
-IELTS 6.5 → 8.0
-
-ULYS recalculates:
-- university matches
-- roadmap tasks
-- next best action
-
-This allows students to understand the consequences of a decision before making it.
-
-## Technology
-
-Frontend:
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
+## Run it locally
 
 Backend:
-- Python
-- FastAPI
-- SQLAlchemy
-- Alembic
-- JWT authentication
 
-AI:
-- OpenRouter / DeepSeek
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
 
-Core matching, roadmap, Next Best Action and What-If logic are deterministic.
-AI is used as an explanation and guidance layer.
+Settings go in `backend/.env`: `SECRET_KEY`, `CORS_ALLOWED_ORIGINS` and, for the AI mentor, `OPENROUTER_API_KEY`.
 
-## LOCUS Startup Hackathon 2026
+Frontend, from the project root:
 
-Case 02 — Personalized University Admission Route.
-
-Pre-hackathon foundation:
-- basic ULYS infrastructure
-- authentication
-- reusable technical components
-
-Developed during LOCUS 2026:
-- redesigned admission journey
-- profile/onboarding flow
-- profile diagnosis
-- explainable ULYS Match
-- university comparison
-- personalized Roadmap
-- Next Best Action
-- What-If simulation
-- integration into one admission journey
-
-## Running Locally
-
-Frontend:
-
+```bash
 npm install
 npm run dev
+```
 
-Backend:
+Set `NEXT_PUBLIC_API_URL` in `.env.local` to the address of your backend.
 
-Use the existing backend requirements/environment configuration and start the FastAPI application with the project's configured command.
+## Tests
 
-Required environment variables must be configured locally.
-Never commit .env files or API keys.
+```bash
+npx vitest run
+```
 
-## Project Status
+## Status
 
-Working MVP built for LOCUS Startup Hackathon 2026.
+Working MVP. The redesigned admissions journey was built for the LOCUS Startup Hackathon 2026 (Case 02) on top of an earlier technical base.
